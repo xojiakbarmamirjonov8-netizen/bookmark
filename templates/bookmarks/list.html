@@ -1,0 +1,15 @@
+<h2>Bookmarklar ro'yxati</h2>
+<a href="/bookmarks/create/">+ Yangi Bookmark</a>
+<ul>
+  {% for bookmark in bookmarks %}
+    <li>
+      <strong>{{ bookmark.title }}</strong> —
+      <a href="{{ bookmark.url }}" target="_blank">Link</a> |
+      {{ bookmark.category.name }} |
+      {{ bookmark.status }} |
+      {% if bookmark.is_favorite %}⭐{% endif %}
+    </li>
+  {% empty %}
+    <li>Bookmarklar yo'q</li>
+  {% endfor %}
+</ul>
